@@ -10,7 +10,7 @@ class Player(CircleShape):
         self.cooldown = 0
 
     def draw(self, screen):
-        pygame.draw.polygon(screen, "white", self.triangle(), LINE_WIDTH)
+        pygame.draw.polygon(screen, "red", self.triangle(), LINE_WIDTH)
 
     def rotate(self, dt):
         self.rotation += (PLAYER_TURN_SPEED * dt)
@@ -25,13 +25,13 @@ class Player(CircleShape):
         self.cooldown -= dt
         keys = pygame.key.get_pressed()
 
-        if keys[pygame.K_a]:
+        if keys[pygame.K_LEFT]:
             self.rotate(dt * -1)
-        if keys[pygame.K_d]:
+        if keys[pygame.K_RIGHT]:
             self.rotate(dt)
-        if keys[pygame.K_w]:
+        if keys[pygame.K_UP]:
             self.move(dt)
-        if keys[pygame.K_s]:
+        if keys[pygame.K_DOWN]:
             self.move(dt * -1)
         if keys[pygame.K_SPACE]:
             if self.cooldown <= 0:
