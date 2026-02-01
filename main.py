@@ -2,12 +2,13 @@ import pygame
 import time
 import sys
 from logger import log_state
-from constants import SCREEN_HEIGHT, SCREEN_WIDTH
+from constants import *
 from player import Player
 from asteroid import Asteroid
 from asteroidfield import AsteroidField, Asteroid
 from logger import log_event
 from shot import Shot
+import random
 
 def main():
     pygame.init()
@@ -44,8 +45,9 @@ def main():
                     pygame.sprite.Sprite.kill(shot)
                     if score == 100 * level:
                         level += 1
+                        lives += 1
                         asteroid_field.spawn_speed *= 1.5
-            if item.collides_with(player):
+                      if item.collides_with(player):
                 log_event("player_hit")
                 lives -= 1
                 pygame.sprite.Sprite.kill(item) 
